@@ -1,0 +1,83 @@
+import { useEffect, useState } from 'react'
+// Add the fetch helper + type to client/src/lib/api.ts first, then import them here.
+import { getXxxList, type XxxItem } from '../lib/api'
+
+interface XxxProps {
+  parentId: number
+  refreshTrigger?: number
+}
+
+export function Xxx({ parentId, refreshTrigger }: XxxProps) {
+  const [items, setItems] = useState<XxxItem[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [hasError, setHasError] = useState(false)
+
+  useEffect(() => {
+    setIsLoading(true)
+    setHasError(false)
+
+    getXxxList(parentId)
+      .then((data) => {
+        const sorted = [...data].sort((a, b) => a.name.localeCompare(b.name, 'he'))
+        setItems(sorted)
+      })
+      .catch(() => setHasError(true))
+      .finally(() => setIsLoading(false))
+  }, [parentId, refreshTrigger])
+
+  if (isLoading) {
+    return (
+      <p dir="rtl" style={{ color: 'var(--text-muted)', textAlign: 'right' }}>
+        טוען...
+      </p>
+    )
+  }
+
+  if (hasError) {
+    return (
+      <p dir="rtl" style={{ color: 'var(--danger)', textAlign: 'right' }}>
+        לא ניתן לטעון את הנתונים כרגע.
+      </p>
+    )
+  }
+
+  if (items.length === 0) {
+    return (
+      <p dir="rtl" style={{ color: 'var(--text-muted)', textAlign: 'right' }}>
+        אין עדיין פריטים להצגה.
+      </p>
+    )
+  }
+
+  return (
+    <section dir="rtl" aria-label="רשימת פריטים">
+      <h3 style={{ color: 'var(--gold)', marginBottom: '1rem' }}>
+        פריטים ({items.length})
+      </h3>
+      <ul
+        style={{
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '0.75rem',
+        }}
+      >
+        {items.map((item) => (
+          <li
+            key={item.id}
+            style={{
+              border: '1px solid var(--border)',
+              background: 'var(--bg-elevated)',
+              padding: '0.75rem 1rem',
+              color: 'var(--text-main)',
+            }}
+          >
+            {item.name}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

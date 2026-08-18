@@ -1,0 +1,22 @@
+interface XxxProps {
+  title: string
+  // Replace with the real props. Keep types in English.
+}
+
+export function Xxx({ title }: XxxProps) {
+  return (
+    <div
+      dir="rtl"
+      style={{
+        border: '1px solid var(--border)',
+        background: 'var(--bg-elevated)',
+        padding: '1rem',
+        borderRadius: '0.25rem',
+      }}
+    >
+      <h3 style={{ color: 'var(--gold)', marginTop: 0 }}>{title}</h3>
+      {/* Replace inline text with Hebrew user-facing content. */}
+      <p style={{ color: 'var(--text-main)', margin: 0 }}>תוכן הרכיב כאן.</p>
+    </div>
+  )
+}

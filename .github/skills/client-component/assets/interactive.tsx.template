@@ -1,0 +1,52 @@
+import { useState, useCallback } from 'react'
+
+interface XxxProps {
+  label: string
+  onToggle?: (isOpen: boolean) => void
+}
+
+export function Xxx({ label, onToggle }: XxxProps) {
+  const [isOpen, setIsOpen] = useState(false)
+
+  const handleToggle = useCallback(() => {
+    setIsOpen((prev) => {
+      const next = !prev
+      onToggle?.(next)
+      return next
+    })
+  }, [onToggle])
+
+  return (
+    <div dir="rtl" style={{ marginBlock: '1rem' }}>
+      <button
+        type="button"
+        onClick={handleToggle}
+        aria-expanded={isOpen}
+        style={{
+          background: 'none',
+          border: '1px solid var(--gold)',
+          color: 'var(--gold)',
+          padding: '0.5rem 1rem',
+          cursor: 'pointer',
+          borderRadius: '0.25rem',
+        }}
+      >
+        {isOpen ? 'סגור' : label}
+      </button>
+
+      {isOpen && (
+        <div
+          style={{
+            marginTop: '0.75rem',
+            padding: '1rem',
+            border: '1px solid var(--border)',
+            background: 'var(--bg-elevated)',
+            color: 'var(--text-main)',
+          }}
+        >
+          תוכן שנחשף בלחיצה.
+        </div>
+      )}
+    </div>
+  )
+}

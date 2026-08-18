@@ -1,0 +1,92 @@
+import { useState, type FormEvent } from 'react'
+// Add submitXxx (POST helper) + its payload type to client/src/lib/api.ts first.
+import { submitXxx } from '../lib/api'
+
+interface XxxProps {
+  targetId: number
+  onSubmitted?: () => void
+}
+
+type StatusType = 'success' | 'error' | ''
+
+export function Xxx({ targetId, onSubmitted }: XxxProps) {
+  const [status, setStatus] = useState('')
+  const [statusType, setStatusType] = useState<StatusType>('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get('name') ?? '').trim()
+
+    if (name.length === 0) {
+      setStatus('יש למלא שם.')
+      setStatusType('error')
+      return
+    }
+
+    setIsSubmitting(true)
+    setStatus('')
+    setStatusType('')
+
+    try {
+      await submitXxx({ targetId, name })
+      setStatus('נשלח בהצלחה. תודה!')
+      setStatusType('success')
+      event.currentTarget.reset()
+      onSubmitted?.()
+    } catch {
+      setStatus('השליחה נכשלה. נסו שוב.')
+      setStatusType('error')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  return (
+    <form className="form-card" onSubmit={handleSubmit} dir="rtl" style={{ marginTop: '1.5rem' }}>
+      <h3 style={{ color: 'var(--gold)', marginTop: 0 }}>טופס חדש</h3>
+
+      <label style={{ display: 'block', color: 'var(--text-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>
+        שם <span aria-hidden="true">*</span>
+      </label>
+      <input
+        name="name"
+        type="text"
+        maxLength={80}
+        required
+        style={{ width: '100%', marginBottom: '1rem' }}
+      />
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        style={{
+          background: 'var(--gold)',
+          color: 'var(--bg)',
+          border: 'none',
+          padding: '0.6rem 1.25rem',
+          cursor: isSubmitting ? 'not-allowed' : 'pointer',
+          opacity: isSubmitting ? 0.6 : 1,
+          borderRadius: '0.25rem',
+          fontWeight: 600,
+        }}
+      >
+        {isSubmitting ? 'שולח...' : 'שליחה'}
+      </button>
+
+      {status && (
+        <p
+          role="status"
+          style={{
+            marginTop: '0.75rem',
+            color: statusType === 'error' ? 'var(--danger)' : 'var(--gold)',
+          }}
+        >
+          {status}
+        </p>
+      )}
+    </form>
+  )
+}
