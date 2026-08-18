@@ -1,0 +1,21 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+
+# Node / client
+client/node_modules/
+client/dist/
+client/.vite/
+
+# .NET / server
+**/bin/
+**/obj/
+
+# VS Code
+.vscode/
+
+# Local env
+.env
+.env.*
+!.env.example
