@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;700&display=swap');
 
 :root {
-  --bg: #101011;
-  --bg-elevated: #1a1a1c;
-  --surface: #232326;
-  --surface-soft: #2b2b2f;
-  --text-main: #f0eee9;
-  --text-muted: #b8b2a7;
+  --bg: #fdf6d8;
+  --bg-elevated: #fbf0c4;
+  --surface: #f8e9ad;
+  --surface-soft: #f5e4a0;
+  --text-main: #2a2510;
+  --text-muted: #6b6034;
   --gold: #c9a86a;
   --gold-soft: #9f8252;
   --border: #3a352d;
@@ -25,9 +25,9 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 15% 20%, rgba(201, 168, 106, 0.16), transparent 38%),
-    radial-gradient(circle at 80% 5%, rgba(255, 255, 255, 0.06), transparent 28%),
-    linear-gradient(170deg, #0f0f10 0%, #151518 54%, #0f0f10 100%);
+    radial-gradient(circle at 15% 20%, rgba(201, 168, 106, 0.18), transparent 38%),
+    radial-gradient(circle at 80% 5%, rgba(255, 255, 255, 0.4), transparent 28%),
+    linear-gradient(170deg, #fdf6d8 0%, #f9edbf 54%, #fdf6d8 100%);
   color: var(--text-main);
   font-family: var(--body-font);
 }
@@ -181,6 +181,7 @@ p {
   height: 220px;
   object-fit: cover;
   display: block;
+  border: 3px solid #3a3a3a;
 }
 
 .photo-tile p {
